@@ -9,7 +9,7 @@ Painter.paint(
     {
         test: {
             type: "renderJSTexture",
-            texture: "minecraft:textures/item/apple.png"
+            texture: "minecraft:textures/item/apple.png",
             //optional 
             layer: "hud",
             //optional
