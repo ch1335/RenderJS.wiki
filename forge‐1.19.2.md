@@ -1,9 +1,13 @@
 # PainterTypes
+if layer is "hud" then the renderObject will be rendered on the hud(hot bar) layer.
 
+if layer is "screen" then the renderObject will be rendered on the screen(inventory gui) layer.
 
+if step is "aboveAll" then the renderObject will be rendered above all other renders in this layer.
+
+if step is "belowAll" then the renderObject will be rendered below all other renders in this layer.
 
 ## renderJSTexture
-
 ```
 Painter.paint(
     {
@@ -41,4 +45,43 @@ Painter.paint(
         }
     }
 )
+```
+
+## renderJSText
+this type is be similar to "text",but can select layer.
+
+```
+Painter.paint({
+    last_message: {
+        type: 'renderJSText',
+        layer: "hud",
+        step: "aboveAll",
+        text: 'No last message',
+        scale: 1.5,
+        x: 0,
+        y: 0,
+        rotation:3.14,
+        alignX: 'left',
+        alignY: 'bottom'
+    }
+})
+```
+
+## renderJSItem
+
+this type is be similar to "item",but can select layer.
+
+```
+Painter.paint({
+    itemTest: {
+        type: 'renderJSItem',
+        item: "minecraft:diamond",
+        layer: "hud",
+        step: "aboveAll",
+        x: 100,
+        y: 100,
+        rotation:3.14,
+        w:16
+    }
+})
 ```
