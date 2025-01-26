@@ -76,3 +76,35 @@ RenderJSEvents.RegisterItemDecorations(event => {
 ```
 
 context available APIs : IGuiRenderHelper, IRenderJSPoseStackHelper
+
+# RegisterBlockEntityRenderer
+```
+StartupEvents.registry("block", event => {
+    event.create("test:test_block", "basic")
+        .blockEntity(blockEntityInfo => {
+            blockEntityInfo.enableSync()
+        }).lightLevel(15)
+})
+
+
+ClientEvents.init(event => {
+    event.registerBlockEntityRenderer("test:test_block", (c) => RenderJSBlockEntityRenderer
+        .create(c)
+        .setShouldRenderOffScreen(b => true)
+        
+        .setCustomRender((renderer, context) => {
+            var lightLevel = LevelRenderer.getLightColor(context.blockEntity.level, context.blockEntityJS.blockPos.above())
+            var poseStack = context.poseStack
+            poseStack.pushPose()
+            poseStack.translate(0, 5, 0)
+            RenderJSWorldRender.renderStatic(Items.DIAMOND, "ground", lightLevel, context.packedOverlay, poseStack, context.bufferSource, context.blockEntityJS.level, 0)
+
+            context.scale(-1, -1, 1)
+            context.drawTexture("minecraft:textures/item/apple.png", 0, 0, 16, 16)
+            poseStack.popPose()
+
+
+        })
+    )
+})
+```
