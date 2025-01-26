@@ -58,3 +58,21 @@ RenderJSEvents.onLevelRender(event => {
 ```
 
 ![image](https://github.com/user-attachments/assets/a57129bb-0608-4506-8e82-dcf510fad364)
+
+# RegisterItemDecoration
+
+```
+RenderJSEvents.RegisterItemDecorations(event => {
+    event.registerForAllItem(context => {
+        if (!context.itemStack.isEmpty()) {
+            context.renderGuiItem(Items.APPLE.defaultInstance, context.xOffset, context.yOffset)
+
+        }
+    })
+    event.register(Items.DIAMOND,context=>{
+        
+    })
+})
+```
+
+context available APIs : IGuiRenderHelper, IRenderJSPoseStackHelper
